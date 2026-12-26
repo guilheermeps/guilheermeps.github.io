@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 skills pra editar teus vídeos com IA | @guilheermeps</title>
+<meta name="description" content="O que cada skill faz, quanto custa e o passo a passo pra instalar.">
+<meta property="og:title" content="5 skills pra editar teus vídeos com IA">
+<meta property="og:description" content="O que cada skill faz, quanto custa e o passo a passo pra instalar.">
+<link rel="icon" href="../arquivos/foto.jpg">
+<style>
+/* 1. LETRAS: as mesmas da página principal */
+@font-face { font-family: Fraunces; src: url(../arquivos/titulo.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url(../arquivos/texto.woff2) format("woff2"); font-weight: 100 1000; font-display: swap; }
+/* 2. CORES */
+:root { color-scheme: light; --papel: #F6F4F0; --areia: #ECE9E3; --tinta: #171513; --vermelho: #DD2C1E; --cinza: #6B665E; }
+/* 3. PÁGINA */
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--papel); color: var(--tinta); font: 400 17px/1.5 "DM Sans", system-ui, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 32px 24px 64px; }
+h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -.01em; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: 40px; margin-top: 32px; }
+h2 { font-size: 32px; }
+h3 { font-size: 22px; margin-top: 24px; }
+a { color: inherit; overflow-wrap: anywhere; }
+.voltar { color: var(--cinza); }
+.intro { margin-top: 16px; }
+.botao { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; margin-top: 24px; border-radius: 999px; background: var(--vermelho); color: #fff; font-weight: 600; text-decoration: none; }
+/* 4. AVISO E PREPARO */
+.aviso { margin-top: 32px; padding: 24px; border-radius: 24px; background: var(--tinta); color: var(--papel); }
+.aviso p { margin-top: 8px; }
+.preparo { margin-top: 48px; }
+ol { padding-left: 24px; margin-top: 16px; }
+li + li { margin-top: 16px; }
+li::marker { font-weight: 700; }
+/* 5. PROMPT: a caixa com o botão que copia */
+.prompt { margin-top: 8px; padding: 16px; border-radius: 16px; background: #fff; border: 1px solid #D8D3C9; }
+.prompt p { overflow-wrap: anywhere; }
+.copiar { min-height: 44px; margin-top: 12px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--tinta); color: var(--papel); font: 600 16px "DM Sans", sans-serif; cursor: pointer; }
+/* 6. CADA SKILL */
+.skill { margin-top: 48px; border-radius: 24px; overflow: hidden; background: var(--areia); }
+.skill img { display: block; width: 100%; height: auto; }
+.miolo { padding: 24px; }
+.oque { margin-top: 8px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin-top: 16px; }
+dt { color: var(--cinza); }
+dd { margin: 0; font-weight: 500; }
+.nota { margin-top: 16px; padding-top: 16px; border-top: 1px solid #CFC9BE; }
+.rodape { margin-top: 48px; color: var(--cinza); font-size: 15px; }
+:focus-visible { outline: 3px solid var(--vermelho); outline-offset: 3px; }
+/* 7. PDF: some com os botões que só funcionam na tela */
+@page { size: 120mm 268mm; margin: 0; }
+@media print {
+  body { font-size: 14px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  main { max-width: none; padding: 0; }
+  .copiar, .so-tela { display: none !important; }
+  .capa, .preparo, .skill { min-height: 266mm; margin: 0; padding: 10mm; break-after: page; }
+  .skill { border-radius: 0; padding: 0; background: var(--papel); }
+  .skill img { height: 50mm; object-fit: contain; } .skill img { background: var(--areia); } #hyperframes img, #auto-editor img { background: var(--tinta); } #video-use img { background: var(--papel); }
+  .capa img { display: block !important; width: 78%; margin: 8mm auto 0; }
+  .miolo { padding: 5mm 10mm; }
+  .skill .botao { min-height: 32px; margin-top: 12px; padding: 0 18px; }
+  h1 { font-size: 40px; } h2 { font-size: 25px; } h3 { font-size: 17px; margin-top: 12px; }
+  ol { margin-top: 8px; padding-left: 18px; } li + li { margin-top: 8px; }
+  .prompt { padding: 8px 12px; margin-top: 4px; border-radius: 10px; }
+  dl { margin-top: 8px; gap: 2px 12px; } .nota { margin-top: 10px; padding-top: 8px; }
+  .rodape { margin-top: 24px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="capa">
+    <a class="voltar so-tela" href="../">@guilheermeps</a>
+    <h1>5 skills pra editar teus vídeos com IA</h1>
+    <p class="intro">Skill é um passo a passo que o Claude segue. Aqui tem o que cada uma faz, quanto custa e como instalar.</p>
+    <p class="intro"><b>Não instala as 5.</b> Escolhe a do teu problema de hoje.</p>
+    <p class="intro so-tela">A instalação é no computador. Se tu tá no celular, abre <b>guilheermeps.github.io/5-skills</b> lá, ou guarda o PDF.</p>
+    <a class="botao so-tela" href="5-skills-passo-a-passo.pdf">Abrir o PDF</a>
+    <div class="aviso">
+      <h2>Antes de instalar</h2>
+      <p>Essas skills são feitas por outras pessoas e rodam comandos no teu computador. Baixa só pelos links daqui e faz uma cópia dos teus vídeos antes.</p>
+      <p>Lê o que o Claude pedir pra fazer antes de aprovar.</p>
+    </div>
+    <img src="../arquivos/camera.webp" alt="" hidden>
+    <p class="rodape">Passos tirados das páginas oficiais em 26/12/2026. Estrelas, preços e comandos podem mudar.</p>
+  </div>
+  <section class="preparo">
+    <h2>Prepara o computador</h2>
+    <p class="intro">Isso tu faz uma vez só, pra qualquer uma das 5.</p>
+    <ol>
+      <li>Confere teu plano. O Claude Code não vem no grátis: precisa do pago, a partir de US$ 20 por mês.</li>
+      <li>Baixa o app do Claude em <a href="https://claude.com/download">claude.com/download</a> e entra na tua conta.</li>
+      <li>Cria uma pasta chamada <b>meus-videos</b> e põe nela uma <b>cópia</b> do vídeo que tu quer editar.</li>
+      <li>No app, abre a aba <b>Code</b>, clica no menu de pasta, escolhe <b>Open a folder</b> e seleciona a pasta meus-videos.</li>
+      <li>Cola esse prompt pra conferir os programas de apoio:<div class="prompt"><p>Confere se o computador tem Node.js 22.19 ou mais novo, FFmpeg, Python 3.10 ou mais novo e Git. Me diz o que falta e pra que serve cada um. Instala só depois do meu ok, e só pelos sites oficiais.</p><button type="button" class="copiar" aria-label="Copiar: conferir os programas de apoio">Copiar</button></div></li>
+    </ol>
+  </section>
+  <section class="skill" id="hyperframes">
+    <img src="hyperframes.webp" width="960" height="582" alt="">
+    <div class="miolo">
+      <h2>HyperFrames</h2>
+      <p class="oque">Monta vídeo com título, legenda e animação. Tu descreve, ele faz.</p>
+      <dl><dt>Estrelas</dt><dd>mais de 113 mil no GitHub</dd><dt>Custo</dt><dd>Tem plano grátis. O pago custa US$ 25 por mês.</dd><dt>Precisa de</dt><dd>No computador: Node.js 22.19 ou mais novo e FFmpeg.</dd></dl>
+      <h3>Como instalar</h3>
+      <ol><li>Jeito mais fácil, sem instalar nada: abre o <a href="https://hyperframes.studio">hyperframes.studio</a>, entra com uma conta grátis da HeyGen e descreve o vídeo.</li><li>Pra usar no computador, cola esse prompt no Claude:<div class="prompt"><p>Instala a skill HyperFrames nessa pasta com esse comando:<br>npx skills add heygen-com/hyperframes -a claude-code -y<br>Se faltar o Node.js 22.19 ou o FFmpeg, me avisa e só instala depois do meu ok.</p><button type="button" class="copiar" aria-label="Copiar: instalar HyperFrames">Copiar</button></div></li><li>Quando terminar, abre uma conversa nova na mesma pasta.</li><li>Testa com esse prompt:<div class="prompt"><p>Usa a skill hyperframes e cria um vídeo vertical de 10 segundos, com o título "Abre sábado" e uma legenda embaixo.</p><button type="button" class="copiar" aria-label="Copiar: testar HyperFrames">Copiar</button></div></li></ol>
+      <a class="botao" href="https://github.com/heygen-com/hyperframes">Página oficial</a>
+    </div>
+  </section>
+  <section class="skill" id="remotion">
+    <img src="remotion.webp" width="960" height="649" alt="">
+    <div class="miolo">
+      <h2>Remotion</h2>
+      <p class="oque">Faz um modelo de vídeo e gera várias versões, trocando nome, preço ou foto.</p>
+      <dl><dt>Estrelas</dt><dd>mais de 79 mil no GitHub</dd><dt>Custo</dt><dd>Grátis pra pessoa física e pra empresa de até 3 funcionários.</dd><dt>Precisa de</dt><dd>Node.js.</dd></dl>
+      <h3>Como instalar</h3>
+      <ol><li>Cola esse prompt no Claude:<div class="prompt"><p>Instala a skill do Remotion nessa pasta com esse comando:<br>npx skills add remotion-dev/skills -a claude-code -y<br>Se faltar o Node.js, me avisa e só instala depois do meu ok.</p><button type="button" class="copiar" aria-label="Copiar: instalar Remotion">Copiar</button></div></li><li>Quando terminar, abre uma conversa nova na mesma pasta.</li><li>Testa com esse prompt:<div class="prompt"><p>/remotion-create Faz um vídeo vertical de 10 segundos com foto, nome e preço de um produto. Depois gera outra versão trocando os três.</p><button type="button" class="copiar" aria-label="Copiar: testar Remotion">Copiar</button></div></li></ol>
+      <a class="botao" href="https://github.com/remotion-dev/skills">Página oficial</a>
+    </div>
+  </section>
+  <section class="skill" id="video-use">
+    <img src="video-use.webp" width="960" height="471" alt="">
+    <div class="miolo">
+      <h2>video-use</h2>
+      <p class="oque">Edita teus vídeos por conversa: tira erros, corta e põe legenda.</p>
+      <dl><dt>Estrelas</dt><dd>mais de 31 mil no GitHub</dd><dt>Custo</dt><dd>A skill é grátis. A transcrição usa a tua conta da ElevenLabs, que cobra se passar do limite.</dd><dt>Precisa de</dt><dd>FFmpeg, Python, Git e uma chave da ElevenLabs.</dd></dl>
+      <h3>Como instalar</h3>
+      <ol><li>Antes, cria tua chave em <a href="https://elevenlabs.io/app/settings/api-keys">elevenlabs.io/app/settings/api-keys</a>. Ela funciona como senha: não manda pra ninguém.</li><li>Cola esse prompt no Claude:<div class="prompt"><p>Configura https://github.com/browser-use/video-use pra mim. Lê primeiro o install.md e segue os passos de lá. Me pergunta antes de instalar qualquer programa. Quando chegar na chave da ElevenLabs, abre o arquivo .env pra eu colar a chave lá, sem pedir ela aqui na conversa.</p><button type="button" class="copiar" aria-label="Copiar: instalar video-use">Copiar</button></div></li><li>Quando terminar, abre uma conversa nova na mesma pasta.</li><li>Testa com esse prompt:<div class="prompt"><p>Olha os vídeos dessa pasta, tira os erros e põe legenda. Me mostra o plano antes de cortar.</p><button type="button" class="copiar" aria-label="Copiar: testar video-use">Copiar</button></div></li></ol><p class="nota">A página oficial só mostra os comandos de Mac e Linux. No Windows, o Claude vai precisar adaptar, e pode dar mais trabalho.</p>
+      <a class="botao" href="https://github.com/browser-use/video-use">Página oficial</a>
+    </div>
+  </section>
+  <section class="skill" id="rea-video">
+    <img src="rea-video.webp" width="960" height="573" alt="">
+    <div class="miolo">
+      <h2>rea-video</h2>
+      <p class="oque">Desmonta um vídeo cena por cena e mostra como refazer com material teu.</p>
+      <dl><dt>Estrelas</dt><dd>mais de 13 mil no GitHub</dd><dt>Custo</dt><dd>Grátis.</dd><dt>Precisa de</dt><dd>FFmpeg e Python 3.10 ou mais novo.</dd></dl>
+      <h3>Como instalar</h3>
+      <ol><li>Cola esse prompt no Claude:<div class="prompt"><p>Instala https://github.com/JuneYaooo/rea-video seguindo a página oficial. Precisa de FFmpeg e Python 3.10 ou mais novo: se faltar, me avisa e só instala depois do meu ok.</p><button type="button" class="copiar" aria-label="Copiar: instalar rea-video">Copiar</button></div></li><li>Quando terminar, abre uma conversa nova na mesma pasta.</li><li>Testa com esse prompt:<div class="prompt"><p>Usa o rea-video pra desmontar o arquivo video.mp4 dessa pasta. No fim, me explica o relatório em português.</p><button type="button" class="copiar" aria-label="Copiar: testar rea-video">Copiar</button></div></li></ol><p class="nota">O relatório sai em inglês ou chinês, por isso o teste já pede a explicação em português. E ele às vezes erra o que é gravado e o que é IA.</p>
+      <a class="botao" href="https://github.com/JuneYaooo/rea-video">Página oficial</a>
+    </div>
+  </section>
+  <section class="skill" id="auto-editor">
+    <img src="auto-editor.webp" width="960" height="533" alt="">
+    <div class="miolo">
+      <h2>auto-editor</h2>
+      <p class="oque">Corta sozinho as partes em silêncio do teu vídeo.</p>
+      <dl><dt>Estrelas</dt><dd>mais de 5 mil no GitHub</dd><dt>Custo</dt><dd>Grátis.</dd><dt>Precisa de</dt><dd>O programa auto-editor, que o prompt já instala, e Node.js pra instalar a skill.</dd></dl>
+      <h3>Como instalar</h3>
+      <ol><li>Cola esse prompt no Claude:<div class="prompt"><p>Instala o programa auto-editor pela página oficial, https://auto-editor.com/installing. Depois instala a skill nessa pasta com esse comando:<br>npx skills add WyattBlue/auto-editor -a claude-code -y<br>Me mostra o que vai fazer e espera meu ok.</p><button type="button" class="copiar" aria-label="Copiar: instalar auto-editor">Copiar</button></div></li><li>Quando terminar, abre uma conversa nova na mesma pasta.</li><li>Testa com esse prompt:<div class="prompt"><p>Usa o auto-editor pra tirar as pausas do arquivo video.mp4 dessa pasta. Salva como arquivo novo, sem mexer no original.</p><button type="button" class="copiar" aria-label="Copiar: testar auto-editor">Copiar</button></div></li></ol><p class="nota">O Windows ou o Mac pode avisar que o desenvolvedor é desconhecido. A página oficial explica que é porque o programa não tem assinatura digital.</p>
+      <a class="botao" href="https://github.com/WyattBlue/auto-editor">Página oficial</a>
+    </div>
+  </section>
+</main>
+<script>
+  // Cada botão "Copiar" pega o texto da caixa onde ele está
+  document.querySelectorAll(".copiar").forEach(function (botao) {
+    botao.addEventListener("click", async function () {
+      const texto = botao.previousElementSibling;
+      try {
+        await navigator.clipboard.writeText(texto.innerText);
+        botao.textContent = "Copiado";
+      } catch (erro) {
+        // O aparelho não deixou copiar: seleciona o texto pra pessoa copiar na mão
+        getSelection().selectAllChildren(texto);
+        botao.textContent = "Texto selecionado, agora copia";
+      }
+      setTimeout(function () { botao.textContent = "Copiar"; }, 2500);
+    });
+  });
+</script>
+</body>
+</html>
