@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@guilheermeps</title>
+<meta name="claude:search" content="Página de links da bio do @guilheermeps, estilo Linktree: foto de perfil, uma frase e um cartão escuro com um computador antigo que abre o PDF com 25 prompts prontos.">
+<meta name="description" content="IA sem complicação pra quem trabalha sozinho.">
+<meta property="og:title" content="@guilheermeps">
+<meta property="og:description" content="IA sem complicação pra quem trabalha sozinho.">
+<link rel="icon" href="arquivos/foto.jpg">
+<style>
+/* 1. LETRAS: as duas fontes do branding, guardadas na pasta "arquivos" */
+@font-face { font-family: Fraunces; src: url(arquivos/titulo.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url(arquivos/texto.woff2) format("woff2"); font-weight: 100 1000; font-display: swap; }
+
+/* 2. CORES: muda aqui e muda na página toda */
+:root {
+  color-scheme: light;
+  --papel: #F6F4F0;
+  --tinta: #171513;
+  --vermelho: #DD2C1E;
+  --cinza: #6B665E;
+  --cinza-claro: #B9B3AA;
+}
+
+/* 3. PÁGINA */
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--papel); color: var(--tinta); font: 400 17px/1.5 "DM Sans", system-ui, sans-serif; }
+main { max-width: 480px; margin: 0 auto; padding: 48px 24px; }
+h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+
+/* 4. TOPO: foto, nome e frase */
+.foto { display: block; width: 128px; height: 128px; border-radius: 50%; }
+h1 { font-size: 32px; line-height: 1.15; margin-top: 24px; }
+h1 span { color: var(--vermelho); }
+.frase { color: var(--cinza); margin-top: 8px; text-wrap: balance; }
+
+/* 5. CARTÃO DO LINK: o cartão inteiro é clicável */
+.cartao {
+  position: relative; display: block; overflow: hidden;
+  margin-top: 32px; padding: 32px 0 0 32px;
+  border-radius: 24px; background: var(--tinta); color: var(--papel);
+  text-decoration: none; -webkit-tap-highlight-color: transparent;
+}
+.cartao h2 { margin-right: 32px; font-size: 32px; line-height: 1.15; }
+.cartao p { color: var(--cinza-claro); font-weight: 500; margin: 8px 32px 0 0; text-wrap: balance; }
+.cartao img { display: block; width: 288px; max-width: 100%; height: auto; margin: 24px 0 0 auto; transition: transform .25s ease-out; transform-origin: 100% 100%; }
+.botao {
+  display: inline-flex; align-items: center; height: 48px; padding: 0 24px; margin-top: 24px;
+  border-radius: 999px; background: var(--vermelho); color: #fff; font-weight: 600;
+}
+.cartao:hover img { transform: scale(1.03); }
+.cartao:active { transform: scale(.985); }
+.cartao:focus-visible { outline: 3px solid var(--vermelho); outline-offset: 4px; }
+.ajuda { margin-top: 16px; color: var(--cinza); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .cartao, .cartao img { transition: none; transform: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <img class="foto" src="arquivos/foto.jpg" width="128" height="128" alt="Retrato do Guilherme em preto e branco">
+  <h1><span>@</span>guilheermeps</h1>
+  <p class="frase">IA sem complicação pra quem trabalha sozinho.</p>
+
+  <!-- LINK 1: pra trocar o PDF, substitui o arquivo mantendo o mesmo nome -->
+  <a class="cartao" href="25-prompts-prontos.pdf">
+    <h2>25 prompts prontos</h2>
+    <p>Copia, cola na IA e responde o que ela perguntar.</p>
+    <span class="botao">Abrir o PDF</span>
+    <img src="arquivos/computador.webp" width="800" height="649" alt="">
+  </a>
+
+  <!-- Só aparece no Android dentro do Instagram, que às vezes não abre PDF -->
+  <p class="ajuda" id="ajuda" hidden>Não abriu? Toca nos três pontinhos lá em cima e escolhe abrir no navegador.</p>
+</main>
+<script>
+  // Descobre em que aparelho e app a página está aberta
+  const app = navigator.userAgent;
+  if (/Android/i.test(app) && /Instagram/i.test(app)) {
+    document.getElementById("ajuda").hidden = false;
+  }
+</script>
+</body>
+</html>
