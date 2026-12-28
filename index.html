@@ -56,6 +56,7 @@ h1 span { color: var(--vermelho); }
 .ajuda { margin-top: 16px; color: var(--cinza); font-size: 15px; }
 @media (prefers-reduced-motion: reduce) { .cartao, .cartao img { transition: none; transform: none !important; } }
 </style>
+<link rel="stylesheet" href="arquivos/contato.css">
 </head>
 <body>
 <main>
@@ -90,6 +91,11 @@ h1 span { color: var(--vermelho); }
   <!-- Só aparece no Android dentro do Instagram, que às vezes não abre PDF -->
   <p class="ajuda" id="ajuda" hidden>Não abriu? Toca nos três pontinhos lá em cima e escolhe abrir no navegador.</p>
 </main>
+<!-- BOTÃO FIXO: abre o WhatsApp com a mensagem pronta. O visual fica em arquivos/contato.css -->
+<a class="contato" href="https://wa.me/5551985707025?text=Oi%2C%20Gui%21%20Vim%20pelo%20teu%20site%20e%20quero%20falar%20sobre%20a%20consultoria%20de%20IA.">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.3 18.900z"/><path d="M8.800 10.500h6.400M8.800 13.500h4"/></svg>
+  Falar sobre consultoria
+</a>
 <script>
   // Descobre em que aparelho e app a página está aberta
   const app = navigator.userAgent;
